@@ -2,6 +2,10 @@
 
 Günümüzde AI modelleri ne yazık ki geçmiş verilerin ağırlıkları ile çalışıyorlar ve bazen biz
 bir konu hakkında güncel bir bilgiye sahip olsak dahi o daha bu veri ile karşılaşmamış olabiliyor.
+Ayrıca eskiden bilgiyi öğrenme ile şu an şu an bilgiyi öğrenme arasında ciddi farklar bulunmakta.
+Artık AI çağındayız ve bilgiye bakış açımızı , öğrenme hızımızı , uygulama hızımızı değiştirmek 
+zorundayız. 
+
 Bu repo ise **Modern ve yüksek hızlı öğrenme** için tasarlanmış açık kaynaklı yapay zekâ uzman
 öğretmen skilli (`SKILL.md`). Jane Street'in [`socratic-tutor`](https://github.com/janestreet/agent_skills)
 skill'inden ilham alınarak iki kritik eksikliği kapatmak üzere yeniden
