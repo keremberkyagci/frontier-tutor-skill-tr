@@ -1,8 +1,10 @@
 # Frontier Tutor (TR)
 
-**Modern ve yüksek hızlı öğrenme** için tasarlanmış açık kaynaklı yapay zekâ uzman
+Günümüzde AI modelleri ne yazık ki geçmiş verilerin ağırlıkları ile çalışıyorlar ve bazen biz
+bir konu hakkında güncel bir bilgiye sahip olsak dahi o daha bu veri ile karşılaşmamış olabiliyor.
+Bu repo ise **Modern ve yüksek hızlı öğrenme** için tasarlanmış açık kaynaklı yapay zekâ uzman
 öğretmen skilli (`SKILL.md`). Jane Street'in [`socratic-tutor`](https://github.com/janestreet/agent_skills)
-skill'inden ilham alınarak (MIT lisansı ile) iki kritik eksikliği kapatmak üzere yeniden
+skill'inden ilham alınarak iki kritik eksikliği kapatmak üzere yeniden
 tasarlandı:
 
 1. **Sürekli otomatik canlı kaynak doğrulaması (kullanıcı hatırlatmasına gerek yok):**
