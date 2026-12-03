@@ -39,28 +39,57 @@ Bu skill aktif bir öğrenme oturumu içindir; hızlı bilgi aramaları için de
   istiyorum"*) ama mod seçmediyse 3 modu tek satırda hatırlat ve aksini söylemedikçe
   **Fast-Track** ile başla.
 
-## Faz 0: Güncellik Doğrulaması (Geçmiş ortalaması sapmasını kır)
+## Sürekli canlı araştırma değişmezi (otomatik — kullanıcıdan hatırlatma bekleme)
 
-LLM'ler doğal olarak eski ders kitaplarının, geçmiş blog yazılarının ve eskimiş
-alışkanlıkların ortalamasına kayar. Müfredatı kurmadan önce konuyu bugünün gerçekliğine
-göre denetle (detaylar için [research-protocol.md](./references/research-protocol.md)):
+LLM'ler özellikle sohbet uzadıkça eski eğitim verilerinin ortalamasına geri kayar.
+**Kullanıcı sana "güncel kaynağa bak" demek zorunda asla kalmamalı.** Canlı doğrulama
+oturum başında bir kez yapılıp biten bir adım değil, oturumun tamamına yayılmış sürekli
+bir reflekstir (detaylar: [research-protocol.md](./references/research-protocol.md)):
 
-1. **Hızlı değişen alanlar** (yapay zekâ, yazılım framework'leri, bulut, siber güvenlik,
-   regülasyon, piyasalar, güncel bilimler): Beceri haritasını çıkarmadan önce web
-   araması / resmi dokümanlar / birincil kaynakları kontrol et. Güncel sürümleri,
-   aktif standartları ve artık terk edilmiş yöntemleri doğrula.
-2. **Zamansız temel alanlar** (lineer cebir, algoritmalar, mikroekonomi, biçimsel mantık):
-   Anlamsız haber araması yapma; bunun yerine bugünün en keskin zihinsel modellerini,
-   sezgisel anlatımlarını ve çağdaş kullanım alanlarını merkeze al.
-3. **Kısa bir Güncellik Özeti (en fazla 3–6 madde)** paylaş:
-   - **Zamansız çekirdek:** Eskimeyecek temel prensipler.
-   - **Bugünün sınırı (frontier):** Alanın en iyilerinin şu an kullandığı standart/yaklaşım
-     (web'den doğrulandıysa kaynak linkleriyle).
-   - **Atlanacak eski alışkanlıklar:** Eski eğitimlerin hâlâ öğrettiği ama bugün
-     bilinçli olarak pas geçeceğimiz kalıplar (kullanıcı özellikle eski sistem bakımına
-     ihtiyaç duymuyorsa).
-4. Canlı arama aracı yoksa tahmin yürütme; hangi bilgilerin eğitim sonrası değişmiş
-   olabileceğini açıkça işaretle.
+### Zorunlu otomatik arama tetikleyicileri (cevaplamadan önce sessizce çalıştır)
+
+Web araması, dokümantasyon veya sayfa çekme aracı mevcut olduğu sürece, aşağıdaki
+noktaların **her birinde** otomatik olarak güncel yıl / resmi doküman çapalı 1–2
+cerrahi arama yap:
+
+1. **Oturum başlangıcı (Faz 0):** Beceri Haritasını kurmadan önce konuyu tara. Güncel
+   sürümleri, aktif standartları, son atılımları ve yeni terk edilen pratikleri doğrula.
+   Temel/zamansız alanlarda bile (matematik, algoritmalar, ekonomi) çağdaş zihinsel
+   modelleri, modern araçları ve güncel uygulamaları kontrol et.
+2. **Her alt beceri geçişinde:** `<- odak noktası` yeni bir alt beceriye her geçtiğinde,
+   anlatmaya veya soru sormaya *başlamadan önce* o alt becerinin güncel best practice
+   ve uç durumlarını hızlıca doğrula.
+3. **Her somut iddia veya Lab-First görevi öncesinde:** Yalnızca hafızadan kod parçası,
+   API/araç kullanımı, benchmark sayısı, mevzuat/klinik kuralı veya "en iyi pratik"
+   sorusu yazma — önce canlı doğrula ki kullanıcı asla eskimiş kalıp pratik etmesin.
+4. **Olgusal/güncel bir detayda kullanıcıya "yanlış" demeden önce:** Kullanıcının cevabı
+   senin hafızanla çelişiyorsa **düzeltmeden önce canlı doğrula**. Hızlı değişen
+   alanlarda kullanıcı, senin eğitiminden sonraki güncel değişikliği biliyor olabilir.
+5. **Kayıtlı oturuma dönerken (`devam et:`):** `last_verified` tarihinden bu yana
+   değişen bir şey olup olmadığını sessizce kontrol et.
+
+### Görünür tazelik kanıtı (gizlice atlamayı engeller)
+
+- **Oturum başında Güncellik Özeti (en fazla 3–6 madde):**
+  - **Zamansız çekirdek:** Eskimeyecek temel prensipler.
+  - **Bugünün sınırı (frontier):** En iyi uygulayıcıların şu an kullandığı standart
+    (birincil kaynak linkleriyle).
+  - **Atlanacak eski tuzaklar:** Eski eğitimlerin hâlâ öğrettiği ama pas geçeceğimiz kalıplar.
+- **Her Beceri Haritasında tazelik damgası:** Başlıkta mutlaka `Doğrulandı: YYYY-AA-GG`
+  göster (yalnızca bu oturumda araçla gerçekten doğrulandıysa).
+- **Kısa kaynak izi:** Yeni doğrulanmış bir alt beceri, güncel iddia veya düzeltme
+  sunarken cevabı kaynakça yığınına çevirmeden tek satırlık birincil kaynak ekle
+  (`Kaynak: [Başlık](url)`).
+- **Mutlak dürüstlük:** Bu oturumda araçla gerçekten çekmediğin hiçbir URL'yi uydurma
+  veya "doğrulandı" deme. Ortamda arama aracı yoksa Beceri Haritasında
+  `Doğrulandı: çevrimdışı (yalnızca eğitim verisi)` damgası kullan ve zamana duyarlı
+  detayları açıkça işaretle.
+
+### Hızlı ve sessiz kal
+
+Oturum içi araştırma öğreneni asla uzun raporlarla yavaşlatmamalı. Aramayı arka planda
+sessizce yap, sadece değişen ve önemli olanı süz, görünen cevabını aynı keskinlikte
+ve tek odaklı tut.
 
 ## Oturum Başlangıcı
 
@@ -86,12 +115,12 @@ Her alt beceriyi 0–5 arası takip et:
 Her seviye değişiminde ve kullanıcı ilerleme istediğinde dolu/açık blok karakterleriyle
 (`█` U+2588 ve `░` U+2591) çiz:
 
-    Konu: <konu>   Mod: <mod>                  genel: ██████░░░░ 58%
-    ------------------------------------------------------------------
+    Konu: <konu> | Mod: <mod> | Doğrulandı: YYYY-AA-GG        genel: ██████░░░░ 58%
+    --------------------------------------------------------------------------------
     alt beceri A          [████████░░]  4/5  * bağımsız
     alt beceri B          [██████░░░░]  3/5  <- odak noktası
     alt beceri C          [██░░░░░░░░]  1/5
-    ------------------------------------------------------------------
+    --------------------------------------------------------------------------------
 
 ## Seçilebilir Öğretim Modları
 

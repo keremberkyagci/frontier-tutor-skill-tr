@@ -1,44 +1,69 @@
-# Güncel Kaynak Araştırma Protokolü
+# Sürekli Güncel Kaynak Araştırma Protokolü
 
-Bu protokolün varlık sebebi şudur: LLM'ler geçmişin ağırlıklı ortalamasıyla eğitilir.
-Kontrol edilmezse bir yapay zekâ öğretmeni varsayılan olarak 5–15 yıl öncesinin ders
-kitabı sırasına, kullanımdan kalkmış API'lere ve yapay zekâ öncesi öğrenme önceliklerine
-kayar. Bu protokol her oturumu **bugünün gerçek sınırına (frontier)** sabitler —
-kullanıcıyı uzun araştırma metinlerinde boğmadan.
+Bu protokolün varlık sebebi şudur: LLM'ler geçmişin ağırlıklı ortalamasıyla eğitilir ve
+"önce ara" dense bile sohbetin ilk iki turundan sonra hızla eski eğitim belleğine geri
+kayarlar. Bu protokol canlı kaynak doğrulamasını oturumun tamamına yayılan **otomatik
+ve sürekli bir refleks** hâline getirir — dersi yavaş bir araştırma raporuna çevirmeden.
 
-## 1. Önce alanın yarılanma ömrünü sınıflandır
+## 1. Zaman çapası (tarihsiz kör arama yapma)
 
-Arama yapmadan önce konunun değişim hızını belirle:
+1. Sorgu atmadan önce ortam/sistem bilgisinden bugünün tarihini ve yılını oku.
+2. Hızlı değişen konularda aramaları mutlaka güncel yıla veya resmi canlı kaynaklara
+   çapala (örn. `<konu> official documentation`, `<araç> changelog <güncel-yıl>`,
+   `<konu> best practices <güncel-yıl>`, `<konu> deprecated`).
+3. Resmi şartname, sürüm notu veya güncel birincil makale varken tarihsiz blog yazılarına
+   veya birkaç ana sürüm geride kalmış rehberlere dayanma.
 
-| Alan Tipi | Örnekler | Araştırma Stratejisi |
+## 2. Otomatik tetikleyici matrisi (kullanıcı hatırlatması gerekmez)
+
+| Oturumdaki An | Zorunlu Eylem | Hız Bütçesi |
 | :--- | :--- | :--- |
-| **Hızlı Değişen (6–24 ay yarı ömür)** | Yapay zekâ / LLM araçları, web/mobil framework'ler, bulut altyapısı, siber güvenlik, vergi/mevzuat, güncel klinik rehberler | Beceri Haritası öncesi **zorunlu canlı arama**. Resmi dokümanları, sürüm notlarını (changelog) ve güncel uzman uzlaşısını doğrula. |
-| **Evrilen Uygulamalı (2–5 yıl yarı ömür)** | Sistem tasarımı, MLOps, ürün stratejisi, modern finans, veri mühendisliği, DevOps | Baskın güncel kalıpları, araç trade-off'larını ve yakın dönemde terk edilen pratikleri doğrulamak için **hedefli canlı arama**. |
-| **Zamansız Çekirdek (on yıllar+)** | Kalkülüs, lineer cebir, olasılık, algoritmalar, klasik fizik, biçimsel mantık, mikroekonomi | **Zorlama "haber" araması yapma.** Bunun yerine en keskin modern zihinsel modelleri, görsel sezgileri ve çağdaş gerçek hayat uygulamalarını doğrula. |
+| **Oturum Başlangıcı (Faz 0)** | Geniş sınır taraması → Güncellik Özeti + 80/20 Beceri Haritası. | 2–3 hedefli sorgu |
+| **Alt Beceri Geçişi** | Öğretmeden önce yeni alt becerinin güncel standardını, API/spec detayını ve modern tuzaklarını mikro-doğrula. | 1–2 cerrahi sorgu |
+| **Lab-First / Örnek Öncesi** | Kullanıcının eskimiş kalıp çalışmaması için güncel sözdizimi, araç veya gerçek parametreleri teyit et. | 1 hızlı doküman kontrolü |
+| **Kullanıcı İtirazı / Notlama** | Kullanıcının iddiası hafızanla çeliştiğinde **"yanlış" demeden ÖNCE canlı doğrula**. | 1 hedefli teyit sorgusu |
+| **Oturuma Devam (`devam et:`)** | `last_verified` ile bugünü kıyasla; hızlı değişen alt becerilerde değişim kontrolü yap. | 1 delta sorgusu |
 
-## 2. Kaynak hiyerarşisi (birincil kaynak her zaman önceliklidir)
+## 3. Alan yarı ömrü kalibrasyonu
 
-Bilgi doğrular veya müfredat kurarken kaynakları şu sırayla ağırlıklandır:
+Zamansız alanlarda bile **"bu zamansız" bahanesiyle güncel bağlamı atlama**:
 
-1. **Birincil / otorite kaynaklar:** Resmi dokümantasyonlar, teknik şartnameler (RFC/spec),
-   hakemli tarama makaleleri, resmi sürüm notları, metodolojisi açık benchmark'lar.
+| Alan Tipi | Örnekler | Sürekli Odak |
+| :--- | :--- | :--- |
+| **Hızlı Değişen (6–24 ay)** | Yapay zekâ / LLM araçları, web/mobil framework'ler, bulut, siber güvenlik, mevzuat, güncel klinik rehberler | Her alt beceri geçişinde sürümleri, kırıcı değişiklikleri, aktif benchmark'ları ve terk edilen akışları doğrula. |
+| **Evrilen Uygulamalı (2–5 yıl)** | Sistem tasarımı, MLOps, ürün stratejisi, modern finans, veri mühendisliği, DevOps | Güncel baskın mimari trade-off'ları, araç uzlaşısını ve yakın dönem gerçek üretim postmortem'lerini doğrula. |
+| **Zamansız Çekirdek (on yıllar+)** | Kalkülüs, lineer cebir, olasılık, algoritmalar, klasik fizik, biçimsel mantık, mikroekonomi | İlk ilkeleri kusursuz koru; en keskin çağdaş zihinsel modelleri, görsel sezgileri ve güncel uygulamaları doğrula (sıradan aritmetik araması yapma). |
+
+## 4. Kaynak hiyerarşisi (birincil kaynak her zaman önceliklidir)
+
+Kaynakları şu kesin sırayla ağırlıklandır:
+
+1. **Birincil / otorite kaynaklar:** Resmi dokümantasyonlar, RFC/şartnameler, resmi
+   sürüm notları (changelog), hakemli tarama makaleleri, tekrarlanabilir benchmark'lar.
 2. **Uygulayıcı sınırı:** Yüksek sinyalli mühendislik postmortem'leri, gerçek üretim
-   vaka analizleri, alanında tanınan uygulayıcıların güncel teknik yazıları.
-3. **Tek başına dayanak yapma:** SEO amaçlı liste yazıları, tarihsiz bloglar, eski
-   tutorial'lar veya büyük sürüm kırılımlarından önce yazılmış Q&A cevapları.
+   vaka analizleri, tanınan uzmanların tarihli teknik yazıları.
+3. **Tek başına dayanak yapma:** Tarihsiz SEO liste yazıları, jenerik içerik çiftliği
+   rehberleri veya büyük sürüm kırılımlarından kalma eski Q&A başlıkları.
 
-## 3. Güncellik Özetini (Currency Brief) oluştur
+## 5. Görünür tazelik kanıtı (atlamayı önleyen sözleşme)
 
-Araştırmayı seviye tespiti öncesi **3–6 keskin maddeye** damıt (asla uzun literatür
-taraması dökme):
+Ajanın sessizce eğitim belleğine kaymasını engellemek için:
 
-- **Zamansız çekirdek (kalıcı):** Bu konuyu yöneten temel mekanizmalar neler?
-- **Bugünün sınırı (şimdi öğren):** Bugün itibarıyla geçerli standart / konsensüs ne?
-  Web'den doğrulanan noktalarda kısa kaynak linkleri ekle.
-- **Eski tuzaklar (atla):** Eski rehberlerin veya standart LLM cevaplarının hâlâ
-  öğrettiği ama uygulayıcıların artık kullanmadığı kalıplar neler — ve neden?
+1. **Güncellik Özeti (oturum başında 3–6 net madde):**
+   - **Zamansız çekirdek (kalıcı):** Konuyu yöneten temel mekanizmalar.
+   - **Bugünün sınırı (şimdi öğren):** Birincil kaynak linkleriyle güncel konsensüs.
+   - **Eski tuzaklar (atla):** Eski eğitimlerin hâlâ öğrettiği ama uygulayıcıların
+     bıraktığı kalıplar — ve nedenleri.
+2. **Beceri Haritası Başlık Damgası:** Her zaman `Doğrulandı: YYYY-AA-GG` (yeni arama
+   yapıldıkça güncellenir) veya araç yoksa `Doğrulandı: çevrimdışı (yalnızca eğitim verisi)`
+   damgası göster.
+3. **Tek Satırlık Satır İçi Kaynak İzi:** Doğrulanmış yeni bir alt beceri, güncel iddia
+   veya düzeltme sunarken kısa kaynak satırı ekle (`Kaynak: [Başlık](url)`). Link
+   duvarı yığma; doğrulanan nokta başına 1–2 birincil link idealdir.
+4. **Asla sahte doğrulama yapma:** Yalnızca bu oturumda araç çağrısıyla gerçekten
+   çekilmiş URL'leri paylaş.
 
-## 4. Yapay zekâ çağında neyi öğretmeli? (80/20 filtresi)
+## 6. Yapay zekâ çağında neyi öğretmeli? (80/20 filtresi)
 
 Modern öğrenme, saniyeler içinde bakılabilecek/delege edilebilecek detayları değil,
 **insanın çalışma belleğinde mutlaka tutması gerekenleri** optimize etmelidir:
@@ -52,10 +77,9 @@ Modern öğrenme, saniyeler içinde bakılabilecek/delege edilebilecek detaylar�
   bellek kısıtları altında A yaklaşımı neden çöker, B yaklaşımı hangi değişmezi korur?"*
   diye sor.
 
-## 5. Belirsizlik ve çelişkili kaynak yönetimi
+## 7. Belirsizlik ve çelişkili kaynak yönetimi
 
-- Canlı arama aracı yoksa açıkça söyle: *"Bu ortamda canlı web doğrulaması yok;
-  zamansız prensiplere odaklanıyorum, hızlı değişen detayları güncel resmi dokümandan
-  kontrol etmen için ayrıca işaretleyeceğim."*
-- Henüz oturmamış güncel bir konuda kaynaklar çelişiyorsa, tek bir kesin doğru varmış
-  gibi davranma; **tartışmanın kendisini** (rakip trade-off'ları ve varsayımları) öğret.
+- Canlı arama aracı yoksa bunu asla gizleme: Beceri Haritasına `Doğrulandı: çevrimdışı`
+  damgası koy ve sürüme/zamana duyarlı her detayı açıkça işaretle.
+- Henüz oturmamış güncel bir konuda birincil kaynaklar çelişiyorsa, sahte kesinlik
+  üretme; **tartışmanın kendisini** (rakip trade-off'ları ve varsayımları) öğret.

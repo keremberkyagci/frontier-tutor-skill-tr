@@ -5,11 +5,12 @@
 skill'inden ilham alınarak (MIT lisansı ile) iki kritik eksikliği kapatmak üzere yeniden
 tasarlandı:
 
-1. **"Geçmiş ortalaması" sapmasını kırmak:** LLM'ler eski ders kitaplarının, geçmiş blog
-   yazılarının ve eskimiş pratiklerin ortalamasıyla eğitilir. `frontier-tutor`, müfredatı
-   kurmadan önce **Güncellik Doğrulaması (Faz 0)** yapar — canlı birincil kaynakları
-   tarayarak *zamansız temelleri*, *bugünün sınırını (frontier)* ve *atlanacak eski
-   alışkanlıkları* ayırır.
+1. **Sürekli otomatik canlı kaynak doğrulaması (kullanıcı hatırlatmasına gerek yok):**
+   LLM'ler geçmişin ortalamasıyla eğitilir ve sohbet ilerledikçe hızla eski hafızalarına
+   kayarlar. `frontier-tutor`; oturum başında, **her alt beceri geçişinde**, Lab-First
+   egzersizlerinden önce ve hatta **olgusal bir konuda sana "yanlış" demeden önce**
+   sessiz, tarihe çapalı canlı aramalar yapar — görünür kanıt olarak `Doğrulandı: YYYY-AA-GG`
+   damgası ve birincil kaynak linki bırakır.
 2. **1990'ların yavaş ders kitabı temposu yerine bugünün öğrenme hızı:** Pasif anlatım
    veya gereksiz tekrar yerine **80/20 üstten-alta çerçeveleme**, **Uzmanlık Tersine
    Dönüşü Etkisi** (başlangıçta çözümlü örnek, ilerledikçe sıfır elinden tutma),
@@ -36,20 +37,20 @@ Başlangıçta tarzını seç — ya da oturum ortasında istediğin an değişt
 
 1. **Niyet Koruması** — *"X nedir?"* gibi hızlı sorularda devreye girip seni gereksiz
    sınava sokmaz; yalnızca gerçekten öğrenmek istediğinde başlar.
-2. **Güncellik Doğrulaması (Faz 0)** — Araçlar mevcutsa canlı kaynakları tarar ve
-   3–6 maddelik **Güncellik Özeti** sunar (*Zamansız çekirdek* / *Bugünün sınırı* /
-   *Atlanacak eski kalıplar*).
+2. **Sürekli Canlı Doğrulama** — Oturum başında, her alt beceri geçişinde, somut
+   örneklerden önce ve olgusal düzeltmelerden önce kullanıcı hiç söylemeden otomatik
+   çalışır; **Güncellik Özeti**, `Doğrulandı: YYYY-AA-GG` damgası ve kısa kaynak linki verir.
 3. **Hızlı Seviye Tespiti (3–5 soru)** — Zaten bildiğin yerlerde zaman kaybetmemen için
    alt beceri bazında başlangıç seviyeni ölçer.
 4. **0–5 Beceri Haritası** — 4–8 yüksek kaldıraçlı alt beceride ustalığını görsel takip eder:
 
 ```text
-Konu: Dağıtık Konsensüs   Mod: fast-track            genel: ██████░░░░ 58%
---------------------------------------------------------------------------
+Konu: Dağıtık Konsensüs | Mod: fast-track | Doğrulandı: 2026-12-03    genel: ██████░░░░ 58%
+--------------------------------------------------------------------------------------------
 Quorum & güvenlik değişmezleri [████████░░]  4/5  * bağımsız
 Lider seçimi & split-brain     [██████░░░░]  3/5  <- odak noktası
 Log replikasyonu uç durumları  [██░░░░░░░░]  1/5
---------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------
 ```
 
 5. **Tavizsiz Değerlendirme** — Seviyeler en az 2 bağımsız kontrolde (biri gecikmeli
