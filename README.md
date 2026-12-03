@@ -1,12 +1,12 @@
 # Frontier Tutor (TR)
 
-Günümüzde AI modelleri ne yazık ki geçmiş verilerin ağırlıkları ile çalışıyorlar ve bazen biz
-bir konu hakkında güncel bir bilgiye sahip olsak dahi o daha bu veri ile karşılaşmamış olabiliyor.
-Ayrıca eskiden bilgiyi öğrenme ile şu an şu an bilgiyi öğrenme arasında ciddi farklar bulunmakta.
-Artık AI çağındayız ve bilgiye bakış açımızı , öğrenme hızımızı , uygulama hızımızı değiştirmek 
-zorundayız. 
+Günümüzde AI modelleri ne yazık ki geçmiş verilerin ağırlıklarıyla çalışıyor; bazen bir konu
+hakkında güncel bilgiye biz sahip olsak dahi model o veriyle henüz karşılaşmamış olabiliyor.
+Ayrıca eskiden bilgiyi öğrenme biçimimizle bugün öğrenme biçimimiz arasında ciddi farklar var.
+Artık AI çağındayız; bilgiye bakış açımızı, öğrenme hızımızı ve uygulama hızımızı değiştirmek
+zorundayız.
 
-Bu repo ise **Modern ve yüksek hızlı öğrenme** için tasarlanmış açık kaynaklı yapay zekâ uzman
+Bu repo ise **modern ve yüksek hızlı öğrenme** için tasarlanmış açık kaynaklı yapay zekâ uzman
 öğretmen skilli (`SKILL.md`). Jane Street'in [`socratic-tutor`](https://github.com/janestreet/agent_skills)
 skill'inden ilham alınarak iki kritik eksikliği kapatmak üzere yeniden
 tasarlandı:
