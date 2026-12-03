@@ -93,13 +93,14 @@ talimat (system prompt) alanına veya sohbetin ilk mesajına yapıştır ve şö
 
 ## Oturum İçi Komutlar
 
-* `"ilerleme"` / `"show progress"` — Beceri Haritasını ve Güncellik Özetini göster
+* `"ilerleme"` / `"show progress"` — Beceri Haritasını (`Doğrulandı` damgasıyla) ve Güncellik Özetini göster
 * `"mod: fast-track"` / `"mod: socratic"` / `"mod: lab-first"` — mod değiştir
-* `"daha zor"` / `"daha kolay"` / `"daha hızlı"` — zorluk ve hız yoğunluğunu ayarla
+* `"daha zor"` / `"daha kolay"` / `"daha hızlı"` — zorluk, tempo ve destek yoğunluğunu ayarla
 * `"sadece söyle"` / `"just tell me"` — yalnızca bu tur için doğrudan cevap al
-* `"kaynak doğrula"` / `"verify sources"` — mevcut bilgiyi canlı kaynaklardan kontrol et
-* `"durumu kaydet"` / `"save state"` — taşınabilir YAML durum bloğu üret
-* `"devam et:"` / `"resume from:"` — kaydedilen durumdan kısa hatırlama sorusuyla devam et
+* `"kaynaklar"` / `"sources"` — oturumda otomatik doğrulanan tüm birincil kaynakları listele
+* `"derin kaynak"` / `"deep dive sources"` — mevcut alt beceride derinlemesine birincil doküman/makale analizi çıkar *(rutin güncellik kontrolü zaten otomatik çalışır)*
+* `"durumu kaydet"` / `"save state"` — `last_verified` tarihli taşınabilir YAML durum bloğu üret
+* `"devam et:"` / `"resume from:"` — kaydedilen durumu yükle, gerekirse güncellik delta kontrolü yap ve kısa hatırlama sorusuyla devam et
 
 ---
 

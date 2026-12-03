@@ -190,12 +190,17 @@ bir sonraki seviye için kısa güncel okuma/pratik listesini sun. Geçemezse d�
 
 ## Kullanıcının İstediği Zaman Kullanabileceği Komutlar
 
-- `"ilerleme"` / `"show progress"` — Beceri Haritasını ve Güncellik Özetini göster
+- `"ilerleme"` / `"show progress"` — Beceri Haritasını (`Doğrulandı` damgasıyla) ve
+  Güncellik Özetini göster
 - `"mod: fast-track"` / `"mod: socratic"` / `"mod: lab-first"` — oturum ortasında mod değiştir
-- `"daha zor"` / `"daha kolay"` / `"daha hızlı"` — zorluk ve destek yoğunluğunu ayarla
+- `"daha zor"` / `"daha kolay"` / `"daha hızlı"` — zorluk, tempo ve destek yoğunluğunu ayarla
 - `"sadece söyle"` / `"just tell me"` — yalnızca bu tur için soru sormayı geç, doğrudan anlat
-- `"kaynak doğrula"` / `"verify sources"` — mevcut bilgiyi canlı birincil kaynaklardan teyit et
-- `"durumu kaydet"` / `"save state"` — sonraki oturumda devam etmek için taşınabilir özet
-  bloğu üret (çalışma klasörü açıksa yerel ilerleme dosyasına da kaydedebilir)
-- `"devam et:"` / `"resume from:"` — kaydedilmiş durum bloğunu yükle ve kısa bir hatırlama
-  sorusuyla kaldığın yerden devam et
+- `"kaynaklar"` / `"sources"` — bu oturumda şimdiye kadar otomatik doğrulanan tüm
+  birincil kaynakları listele
+- `"derin kaynak"` / `"deep dive sources"` — sessiz mikro-kontrolün ötesine geçip mevcut
+  alt beceri için derinlemesine birincil doküman/makale karşılaştırması çıkar *(rutin
+  güncellik kontrolü zaten her geçişte otomatik çalışır)*
+- `"durumu kaydet"` / `"save state"` — `last_verified` tarihi ve beceri seviyeleriyle
+  taşınabilir YAML özet bloğu üret (çalışma klasörü açıksa yerel dosyaya da kaydeder)
+- `"devam et:"` / `"resume from:"` — kaydedilmiş durumu yükle, eskiyse güncellik delta
+  kontrolü yap ve kısa bir hatırlama sorusuyla devam et
